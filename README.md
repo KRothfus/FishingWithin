@@ -10,10 +10,14 @@ It will use the following:
 - yarn (package manager)
 
 To run the program, ensure that all the dependencies are installed with 
+
 ```yarn install```
 
 start your local postgres database: 
+
 ```run DB```
+
 and then run the website using: 
+
 ``` run start ```
 
