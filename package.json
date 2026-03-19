@@ -1,0 +1,38 @@
+{
+  "name": "fishingwithin",
+  "version": "1.0.0",
+  "main": "dist/app.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KRothfus/FishingWithin.git"
+  },
+  "author": "KRothfus <krothfus92@gmail.com>",
+  "license": "MIT",
+  "private": false,
+  "dependencies": {
+    "express": "^5.2.1",
+    "http": "^0.0.1-security",
+    "node": "^25.8.1",
+    "socket": "^1.1.73",
+    "socket.io": "^4.8.3"
+  },
+  "description": "This is a website to help you find all the local fishing places within a certain time radius to plan your next excursion!",
+  "bugs": {
+    "url": "https://github.com/KRothfus/FishingWithin/issues"
+  },
+  "homepage": "https://github.com/KRothfus/FishingWithin#readme",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "@types/socket.io": "^3.0.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node dist/app.js",
+    "build": "npx tsc",
+    "dev": "npx tsc --watch"
+  },
+  "keywords": [],
+  "type": "module"
+}
