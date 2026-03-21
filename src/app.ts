@@ -1,11 +1,21 @@
-// Example usage in your main entry file (e.g., server.ts)
-import { App } from "./classes/appClass.js";
+// src/app.ts
+const loginBtn = document.getElementById('login') as HTMLButtonElement;
+const userField = document.getElementById('user-field') as HTMLInputElement;
+const passField = document.getElementById('pass-field') as HTMLInputElement;
 
-const myApp = new App();
+loginBtn?.addEventListener('click', async () => {
+  const payload = {
+    username: userField.value,
+    password: passField.value
+  };
 
-myApp.start(3000);
+  const response = await fetch('/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
 
-myApp.onLogin((username, password) => {
-  console.log(`Username: ${username}, Password: ${password}`);
-  // Handle login logic here (e.g., authenticate user)
+  if (response.ok) {
+    alert("Logged in!");
+  }
 });

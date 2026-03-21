@@ -1,46 +1,46 @@
 import express from "express";
-import type { Express } from "express";
-import { createServer } from "http";
+import type { Express, Request, Response } from "express";
+import { createServer, Server } from "http";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 export class App {
   private app: Express;
-  private server: ReturnType<typeof createServer>;
-  private username: string | undefined;
-  private password: string | undefined;
+  private server: Server;
 
   constructor() {
     this.app = express();
     this.server = createServer(this.app);
-    this.app.use(express.static(path.join(import.meta.dirname, "./dist")));
+
+    // This file is in: /dist/classes/appClass.js
+    // We want to serve: /dist/
+    const publicPath = path.join(__dirname, ".."); 
+    this.app.use(express.static(publicPath));
   }
 
   public start(port: number) {
+    // Serve app.html from the ROOT (one level above dist)
+    const rootPath = path.join(__dirname, "../..");
+
+    this.app.get("/", (req: Request, res: Response) => {
+      res.sendFile(path.join(rootPath, "app.html"));
+    });
+
     this.server.listen(port, () => {
-      console.log(`Server is running on port ${port}`);
-    });
-    this.app.get("/", (req, res) => {
-      res.sendFile("app.html", { root: "/root/FishingWithin/" });
+      console.log(`Server running at http://localhost:${port}`);
     });
   }
 
-  private getUsername(req: express.Request): string | undefined {
-    console.log(req.body);
-    return req.body.username;
-  }
-  private getPassword(req: express.Request): string | undefined {
-    console.log(req.body);
-    return req.body.password;
-  }
-
-  public onLogin(callback: (username: string, password: string) => void) {
-    this.app.post("/login", express.json(), (req, res) => {
-      this.username = this.getUsername(req);
-      this.password = this.getPassword(req);
-      if (this.username && this.password) {
-        callback(this.username, this.password);
-        res.status(200).send("Login successful");
+  public onLogin(callback: (u: string, p: string) => void) {
+    this.app.post("/login", express.json(), (req: Request, res: Response) => {
+      const { username, password } = req.body;
+      if (username && password) {
+        callback(username, password);
+        res.status(200).send("OK");
       } else {
-        res.status(400).send("Missing username or password");
+        res.status(400).send("Missing fields");
       }
     });
   }
